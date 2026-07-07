@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">Dashboard</h1>
+        </div>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4 col-xl-3"><div class="card stat-card"><div class="card-body"><p class="text-muted mb-1">Students</p><h2 th:text="${stats.totalStudents()}">0</h2></div></div></div>
+            <div class="col-md-4 col-xl-3"><div class="card stat-card"><div class="card-body"><p class="text-muted mb-1">Departments</p><h2 th:text="${stats.totalDepartments()}">0</h2></div></div></div>
+            <div class="col-md-4 col-xl-3"><div class="card stat-card"><div class="card-body"><p class="text-muted mb-1">Courses</p><h2 th:text="${stats.totalCourses()}">0</h2></div></div></div>
+            <div class="col-md-4 col-xl-3"><div class="card stat-card"><div class="card-body"><p class="text-muted mb-1">Present / Absent</p><h2><span th:text="${stats.presentCount()}">0</span> / <span th:text="${stats.absentCount()}">0</span></h2></div></div></div>
+            <div class="col-md-4 col-xl-3"><div class="card stat-card"><div class="card-body"><p class="text-muted mb-1">Fees Collected</p><h2 th:text="${stats.paidFees()}">0</h2></div></div></div>
+            <div class="col-md-4 col-xl-3"><div class="card stat-card"><div class="card-body"><p class="text-muted mb-1">Balance Due</p><h2 th:text="${stats.balanceFees()}">0</h2></div></div></div>
+        </div>
+        <div class="card table-card">
+            <div class="card-header bg-white fw-semibold">Recent Students</div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead><tr><th>Admission</th><th>Name</th><th>Email</th><th>Department</th></tr></thead>
+                    <tbody>
+                    <tr th:each="student : ${recentStudents}">
+                        <td th:text="${student.admissionNumber}"></td>
+                        <td th:text="${student.fullName}"></td>
+                        <td th:text="${student.email}"></td>
+                        <td th:text="${student.department.name}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Marks Form')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <h1 class="h3 mb-4">Marks</h1>
+        <div class="card form-card"><div class="card-body"><form th:action="@{/marks}" th:object="${marksRecord}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="row g-3"><div class="col-md-4"><label class="form-label">Student</label><select class="form-select" th:field="*{student.id}"><option value="">Select</option><option th:each="student : ${students}" th:value="${student.id}" th:text="${student.fullName}"></option></select><div class="text-danger small" th:errors="*{student}"></div></div><div class="col-md-4"><label class="form-label">Course</label><select class="form-select" th:field="*{course.id}"><option value="">Select</option><option th:each="course : ${courses}" th:value="${course.id}" th:text="${course.code + ' - ' + course.title}"></option></select><div class="text-danger small" th:errors="*{course}"></div></div><div class="col-md-4"><label class="form-label">Exam</label><input class="form-control" th:field="*{examName}"><div class="text-danger small" th:errors="*{examName}"></div></div><div class="col-md-4"><label class="form-label">Marks Obtained</label><input class="form-control" type="number" step="0.01" th:field="*{marksObtained}"><div class="text-danger small" th:errors="*{marksObtained}"></div></div><div class="col-md-4"><label class="form-label">Max Marks</label><input class="form-control" type="number" step="0.01" th:field="*{maxMarks}"><div class="text-danger small" th:errors="*{maxMarks}"></div></div></div>
+            <div class="mt-4"><button class="btn btn-primary">Save</button><a class="btn btn-outline-secondary" th:href="@{/marks}">Cancel</a></div>
+        </form></div></div>
+    </div>
+</div>
+</body>
+</html>

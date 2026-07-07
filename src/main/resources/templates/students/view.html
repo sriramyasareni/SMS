@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Student Details')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0" th:text="${student.fullName}">Student</h1>
+            <a class="btn btn-outline-primary" th:href="@{/students/{id}/edit(id=${student.id})}">Edit</a>
+        </div>
+        <div class="card table-card"><div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4"><strong>Admission</strong><div th:text="${student.admissionNumber}"></div></div>
+                <div class="col-md-4"><strong>Email</strong><div th:text="${student.email}"></div></div>
+                <div class="col-md-4"><strong>Phone</strong><div th:text="${student.phone}"></div></div>
+                <div class="col-md-4"><strong>Department</strong><div th:text="${student.department.name}"></div></div>
+                <div class="col-md-4"><strong>Attendance</strong><div th:text="${attendancePercentage + '%'}"></div></div>
+                <div class="col-md-4"><strong>Enrollment</strong><div th:text="${student.enrollmentDate}"></div></div>
+                <div class="col-12"><strong>Address</strong><div th:text="${student.address}"></div></div>
+            </div>
+        </div></div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Course Form')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <h1 class="h3 mb-4" th:text="${course.id == null ? 'Add Course' : 'Update Course'}">Course</h1>
+        <div class="card form-card"><div class="card-body"><form th:action="@{/courses}" th:object="${course}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="row g-3"><div class="col-md-4"><label class="form-label">Code</label><input class="form-control" th:field="*{code}"><div class="text-danger small" th:errors="*{code}"></div></div><div class="col-md-5"><label class="form-label">Title</label><input class="form-control" th:field="*{title}"><div class="text-danger small" th:errors="*{title}"></div></div><div class="col-md-3"><label class="form-label">Credits</label><input class="form-control" type="number" min="1" th:field="*{credits}"><div class="text-danger small" th:errors="*{credits}"></div></div><div class="col-md-6"><label class="form-label">Department</label><select class="form-select" th:field="*{department.id}"><option value="">Select</option><option th:each="dept : ${departments}" th:value="${dept.id}" th:text="${dept.name}"></option></select><div class="text-danger small" th:errors="*{department}"></div></div></div>
+            <div class="mt-4"><button class="btn btn-primary">Save</button><a class="btn btn-outline-secondary" th:href="@{/courses}">Cancel</a></div>
+        </form></div></div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Marks')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4"><h1 class="h3 mb-0">Marks</h1><div><a class="btn btn-outline-secondary" th:href="@{/marks/result}">Result Page</a> <a class="btn btn-primary" th:href="@{/marks/new}">Add Marks</a></div></div>
+        <div class="card table-card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>Student</th><th>Course</th><th>Exam</th><th>Marks</th><th>Percentage</th><th>Grade</th><th class="text-end">Actions</th></tr></thead><tbody><tr th:each="record : ${marks}"><td th:text="${record.student.fullName}"></td><td th:text="${record.course.code}"></td><td th:text="${record.examName}"></td><td th:text="${record.marksObtained + ' / ' + record.maxMarks}"></td><td th:text="${record.percentage + '%'}"></td><td th:text="${record.grade}"></td><td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/marks/{id}/edit(id=${record.id})}">Edit</a><form class="d-inline" method="post" th:action="@{/marks/{id}/delete(id=${record.id})}" data-confirm="Delete this marks record?"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr></tbody></table></div></div>
+    </div>
+</div>
+</body>
+</html>

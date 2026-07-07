@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Result Page')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <h1 class="h3 mb-4">Result Page</h1>
+        <form class="row g-2 mb-3" method="get" th:action="@{/marks/result}"><div class="col-md-5"><select class="form-select" name="studentId"><option value="">Select student</option><option th:each="student : ${students}" th:value="${student.id}" th:text="${student.fullName}" th:selected="${student.id == selectedStudentId}"></option></select></div><div class="col-auto"><button class="btn btn-outline-primary">View Result</button></div></form>
+        <div class="card table-card" th:if="${results != null}"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>Course</th><th>Exam</th><th>Marks</th><th>Percentage</th><th>Grade</th></tr></thead><tbody><tr th:each="record : ${results}"><td th:text="${record.course.title}"></td><td th:text="${record.examName}"></td><td th:text="${record.marksObtained + ' / ' + record.maxMarks}"></td><td th:text="${record.percentage + '%'}"></td><td th:text="${record.grade}"></td></tr></tbody></table></div></div>
+    </div>
+</div>
+</body>
+</html>

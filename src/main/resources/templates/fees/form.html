@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Fee Form')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <h1 class="h3 mb-4">Fee Payment</h1>
+        <div class="card form-card"><div class="card-body"><form th:action="@{/fees}" th:object="${fee}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="row g-3"><div class="col-md-4"><label class="form-label">Student</label><select class="form-select" th:field="*{student.id}"><option value="">Select</option><option th:each="student : ${students}" th:value="${student.id}" th:text="${student.fullName}"></option></select><div class="text-danger small" th:errors="*{student}"></div></div><div class="col-md-4"><label class="form-label">Total Amount</label><input class="form-control" type="number" step="0.01" th:field="*{totalAmount}"><div class="text-danger small" th:errors="*{totalAmount}"></div></div><div class="col-md-4"><label class="form-label">Paid Amount</label><input class="form-control" type="number" step="0.01" th:field="*{paidAmount}"><div class="text-danger small" th:errors="*{paidAmount}"></div></div><div class="col-md-4"><label class="form-label">Payment Date</label><input class="form-control" type="date" th:field="*{paymentDate}"><div class="text-danger small" th:errors="*{paymentDate}"></div></div><div class="col-md-4"><label class="form-label">Payment Mode</label><select class="form-select" th:field="*{paymentMode}"><option th:each="mode : ${paymentModes}" th:value="${mode}" th:text="${mode}"></option></select><div class="text-danger small" th:errors="*{paymentMode}"></div></div><div class="col-md-4"><label class="form-label">Notes</label><input class="form-control" th:field="*{notes}"><div class="text-danger small" th:errors="*{notes}"></div></div></div>
+            <div class="mt-4"><button class="btn btn-primary">Save</button><a class="btn btn-outline-secondary" th:href="@{/fees}">Cancel</a></div>
+        </form></div></div>
+    </div>
+</div>
+</body>
+</html>

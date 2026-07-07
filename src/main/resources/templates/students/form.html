@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Student Form')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <h1 class="h3 mb-4" th:text="${student.id == null ? 'Add Student' : 'Update Student'}">Student</h1>
+        <div class="card form-card"><div class="card-body">
+            <form th:action="@{/students}" th:object="${student}" method="post">
+                <input type="hidden" th:field="*{id}">
+                <div class="row g-3">
+                    <div class="col-md-4"><label class="form-label">Admission Number</label><input class="form-control" th:field="*{admissionNumber}"><div class="text-danger small" th:errors="*{admissionNumber}"></div></div>
+                    <div class="col-md-4"><label class="form-label">First Name</label><input class="form-control" th:field="*{firstName}"><div class="text-danger small" th:errors="*{firstName}"></div></div>
+                    <div class="col-md-4"><label class="form-label">Last Name</label><input class="form-control" th:field="*{lastName}"><div class="text-danger small" th:errors="*{lastName}"></div></div>
+                    <div class="col-md-4"><label class="form-label">Email</label><input class="form-control" th:field="*{email}"><div class="text-danger small" th:errors="*{email}"></div></div>
+                    <div class="col-md-4"><label class="form-label">Phone</label><input class="form-control" th:field="*{phone}"><div class="text-danger small" th:errors="*{phone}"></div></div>
+                    <div class="col-md-4"><label class="form-label">Gender</label><select class="form-select" th:field="*{gender}"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select><div class="text-danger small" th:errors="*{gender}"></div></div>
+                    <div class="col-md-4"><label class="form-label">Date of Birth</label><input class="form-control" type="date" th:field="*{dateOfBirth}"><div class="text-danger small" th:errors="*{dateOfBirth}"></div></div>
+                    <div class="col-md-4"><label class="form-label">Enrollment Date</label><input class="form-control" type="date" th:field="*{enrollmentDate}"><div class="text-danger small" th:errors="*{enrollmentDate}"></div></div>
+                    <div class="col-md-4"><label class="form-label">Department</label><select class="form-select" th:field="*{department.id}"><option value="">Select</option><option th:each="dept : ${departments}" th:value="${dept.id}" th:text="${dept.name}"></option></select><div class="text-danger small" th:errors="*{department}"></div></div>
+                    <div class="col-12"><label class="form-label">Address</label><textarea class="form-control" rows="3" th:field="*{address}"></textarea><div class="text-danger small" th:errors="*{address}"></div></div>
+                </div>
+                <div class="mt-4"><button class="btn btn-primary" type="submit">Save</button><a class="btn btn-outline-secondary" th:href="@{/students}">Cancel</a></div>
+            </form>
+        </div></div>
+    </div>
+</div>
+</body>
+</html>

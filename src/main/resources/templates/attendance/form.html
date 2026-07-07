@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Attendance Form')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <h1 class="h3 mb-4">Attendance</h1>
+        <div class="card form-card"><div class="card-body"><form th:action="@{/attendance}" th:object="${attendance}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="row g-3"><div class="col-md-4"><label class="form-label">Student</label><select class="form-select" th:field="*{student.id}"><option value="">Select</option><option th:each="student : ${students}" th:value="${student.id}" th:text="${student.fullName}"></option></select><div class="text-danger small" th:errors="*{student}"></div></div><div class="col-md-4"><label class="form-label">Course</label><select class="form-select" th:field="*{course.id}"><option value="">Select</option><option th:each="course : ${courses}" th:value="${course.id}" th:text="${course.code + ' - ' + course.title}"></option></select><div class="text-danger small" th:errors="*{course}"></div></div><div class="col-md-4"><label class="form-label">Date</label><input class="form-control" type="date" th:field="*{attendanceDate}"><div class="text-danger small" th:errors="*{attendanceDate}"></div></div><div class="col-md-4"><label class="form-label">Status</label><select class="form-select" th:field="*{status}"><option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"></option></select><div class="text-danger small" th:errors="*{status}"></div></div><div class="col-md-8"><label class="form-label">Remarks</label><input class="form-control" th:field="*{remarks}"><div class="text-danger small" th:errors="*{remarks}"></div></div></div>
+            <div class="mt-4"><button class="btn btn-primary">Save</button><a class="btn btn-outline-secondary" th:href="@{/attendance}">Cancel</a></div>
+        </form></div></div>
+    </div>
+</div>
+</body>
+</html>

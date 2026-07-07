@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Attendance Report')}"></head>
+<body><div th:replace="~{fragments/layout :: layout(~{::content})}"><div th:fragment="content">
+    <h1 class="h3 mb-4">Attendance Report</h1>
+    <div class="card table-card"><div class="table-responsive"><table class="table table-striped mb-0"><thead><tr><th>Date</th><th>Student</th><th>Course</th><th>Status</th><th>Remarks</th></tr></thead><tbody><tr th:each="record : ${records}"><td th:text="${record.attendanceDate}"></td><td th:text="${record.student.fullName}"></td><td th:text="${record.course.title}"></td><td th:text="${record.status}"></td><td th:text="${record.remarks}"></td></tr></tbody></table></div></div>
+</div></div></body></html>

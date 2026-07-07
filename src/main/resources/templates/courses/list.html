@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Courses')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4"><h1 class="h3 mb-0">Courses</h1><a class="btn btn-primary" th:href="@{/courses/new}">Add Course</a></div>
+        <div class="card table-card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>Code</th><th>Title</th><th>Credits</th><th>Department</th><th class="text-end">Actions</th></tr></thead><tbody><tr th:each="course : ${courses}"><td th:text="${course.code}"></td><td th:text="${course.title}"></td><td th:text="${course.credits}"></td><td th:text="${course.department.name}"></td><td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/courses/{id}/edit(id=${course.id})}">Edit</a><form class="d-inline" method="post" th:action="@{/courses/{id}/delete(id=${course.id})}" data-confirm="Delete this course?"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr></tbody></table></div></div>
+    </div>
+</div>
+</body>
+</html>
